@@ -1,0 +1,50 @@
+name: Create release artifact
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --omit=dev
+
+      - name: Build release archive with node_modules
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          ARCHIVE_DIR="squid-proxy-log-ui-${VERSION}"
+          ARCHIVE_NAME="${ARCHIVE_DIR}.tar.gz"
+
+          rm -rf "$ARCHIVE_DIR"
+          mkdir -p "$ARCHIVE_DIR"
+
+          # Keep only runtime files plus installed dependencies.
+          cp -r src public install docs scripts package.json package-lock.json README.md LICENSE startup.sh "$ARCHIVE_DIR"/
+          cp -r node_modules "$ARCHIVE_DIR"/
+
+          tar -czf "$ARCHIVE_NAME" "$ARCHIVE_DIR"
+          sha256sum "$ARCHIVE_NAME" > "${ARCHIVE_NAME}.sha256"
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            squid-proxy-log-ui-${{ github.ref_name }}.tar.gz
+            squid-proxy-log-ui-${{ github.ref_name }}.tar.gz.sha256
