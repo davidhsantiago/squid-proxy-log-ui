@@ -10,17 +10,22 @@ function loadModules() {
                 const moduleInfo = module[moduleName];
                 const moduleElement = document.createElement("div");
                 moduleElement.className = "module-entry";
+                const title = document.createElement("h4");
+                title.dataset.cy = "module-title";
+                title.textContent = moduleName;
+                title.addEventListener("click", () => showModuleDetails(moduleName));
                 moduleElement.innerHTML = `
-                    <h4 data-cy="module-title" onclick="showModuleDetails('${moduleName}')">${moduleName}</h4>
                     <div class="module-details" data-cy="module-details">
                         <p data-cy="module-version"><strong>Version:</strong> ${moduleInfo.version}</p>
                         <p data-cy="module-license"><strong>License:</strong> ${moduleInfo.license}</p>
                         <p data-cy="module-description"><strong>Description:</strong> ${moduleInfo.description}</p>
                         ${moduleInfo.homepage !=="n/a" ? `<p data-cy="module-homepage"><strong>Homepage:</strong> <a href="${moduleInfo.homepage}" target="_blank">${moduleInfo.homepage}</a></p>` : ""}
                         <p data-cy="module-author"><strong>Author:</strong> ${moduleInfo.author}</p>
-                        <p><button data-cy="close-button" id="close-button" onclick="closeDetails()">Close <i class="bi bi-x"></i></button></p>
+                        <p><button data-cy="close-button" class="close-button">Close <i class="bi bi-x"></i></button></p>
                     </div>
                 `;
+                moduleElement.prepend(title);
+                moduleElement.querySelector(".close-button").addEventListener("click", closeDetails);
                 modulesList.appendChild(moduleElement);
             });
         })
