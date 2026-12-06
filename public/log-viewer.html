@@ -13,43 +13,43 @@
 	<title>Log Viewer | Squid Proxy Log UI</title>
 </head>
 <body>
-	<nav class="main-nav" aria-label="Main Navigation">
+	<nav class="main-nav" data-cy="main-nav" aria-label="Main Navigation">
 		<a class="brand" href="/">
-			<span class="brand-icon" aria-hidden="true"><i class="bi bi-hdd-network-fill"></i></span>
-			<span class="brand-text">Squid Proxy Log UI</span>
+			<span class="brand-icon" aria-hidden="true" data-cy="brand-icon"><i class="bi bi-hdd-network-fill"></i></span>
+			<span class="brand-text" data-cy="brand-text">Squid Proxy Log UI</span>
 		</a>
 
 		<ul class="nav-links">
-			<li><a class="nav-link" href="/"><i class="bi bi-house-fill"></i> Home</a></li>
-			<li><a class="nav-link active" href="/log-viewer.html"><i class="bi bi-file-earmark-text-fill"></i> Logs</a></li>
+			<li><a data-cy="nav-link-home" class="nav-link" href="/"><i class="bi bi-house-fill"></i> Home</a></li>
+			<li><a data-cy="nav-link-logs" class="nav-link active" href="/log-viewer.html"><i class="bi bi-file-earmark-text-fill"></i> Logs</a></li>
 		</ul>
 
-		<div class="status-pill" id="service-status-badge" role="status" aria-live="polite">
-			<span class="status-label">Squid</span>
-			<span id="service-status" class="status-value">Checking...</span>
-			<span id="service-status-dot" class="status-dot" aria-hidden="true"></span>
+		<div class="status-pill" id="service-status-badge" role="status" aria-live="polite" data-cy="service-status-badge">
+			<span class="status-label" data-cy="status-label">Squid</span>
+			<span id="service-status" class="status-value" data-cy="service-status">Checking...</span>
+			<span id="service-status-dot" class="status-dot" aria-hidden="true" data-cy="service-status-dot"></span>
 		</div>
 	</nav>
 
-	<main class="main-content" aria-label="Log Viewer Content">
-		<section class="hero-panel viewer-hero">
+	<main class="main-content" data-cy="main-content" aria-label="Log Viewer Content">
+		<section data-cy="hero-panel" class="hero-panel viewer-hero">
 			<p class="hero-kicker">Traffic Timeline</p>
 			<h1 class="hero-title">Log Viewer</h1>
 			<p class="hero-text">Browse log pages from the Squid API endpoint and refresh on demand.</p>
 		</section>
 
-		<section class="content-card viewer-shell" aria-label="Logs Table">
-			<div class="viewer-toolbar">
-				<label class="viewer-label" for="log-file-select">Log file</label>
-				<select id="log-file-select" class="viewer-select"></select>
+		<section data-cy="content-card" class="content-card viewer-shell" aria-label="Logs Table">
+			<div data-cy="viewer-toolbar" class="viewer-toolbar">
+				<label data-cy="viewer-label" class="viewer-label" for="log-file-select">Log file</label>
+				<select data-cy="log-file-select" id="log-file-select" class="viewer-select"></select>
 
-				<label class="viewer-label" for="limit-select">Rows per page</label>
-				<select id="limit-select" class="viewer-select">
+				<label data-cy="viewer-label" class="viewer-label" for="limit-select">Rows per page</label>
+				<select data-cy="limit-select" id="limit-select" class="viewer-select">
 					<option value="25">25</option>
 					<option value="50" selected>50</option>
 					<option value="100">100</option>
 				</select>
-				<button id="refresh-button" class="viewer-button" type="button">
+				<button data-cy="refresh-button" id="refresh-button" class="viewer-button" type="button">
 					<i class="bi bi-arrow-repeat" aria-hidden="true"></i> Refresh
 				</button>
 				<div id="line-quantity-prompt">
@@ -80,7 +80,7 @@
 							<th scope="col">Entry</th>
 						</tr>
 					</thead>
-					<tbody id="logs-table-body">
+					<tbody data-cy="logs-table-body" id="logs-table-body">
 						<tr>
 							<td colspan="3">No logs loaded yet.</td>
 						</tr>
@@ -89,8 +89,8 @@
 			</div>
 
 			<div class="viewer-pager">
-				<button id="prev-page" class="viewer-button" type="button">Previous</button>
-				<button id="next-page" class="viewer-button" type="button">Next</button>
+				<button data-cy="prev-page" id="prev-page" class="viewer-button" type="button">Previous</button>
+				<button data-cy="next-page" id="next-page" class="viewer-button" type="button">Next</button>
 			</div>
 		</section>
 	</main>
