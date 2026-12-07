@@ -16,70 +16,27 @@ permissions:
   contents: write
 
 jobs:
-  docker-build:
-    runs-on: self-hosted
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Build Docker image
-        run: |
-          VERSION="${GITHUB_REF_NAME:-manual-${GITHUB_SHA::7}}"
-          IMAGE_NAME="squid-proxy-log-ui:${VERSION}"
-
-          docker build \
-            -f install/docker/assets/Dockerfile \
-            -t "$IMAGE_NAME" \
-            .
-
   build-and-release:
-    needs: docker-build
     runs-on: self-hosted
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci --omit=dev
-
-      - name: Build release archive with node_modules
+      - name: Build repository zip archive
         run: |
           VERSION="${GITHUB_REF_NAME:-manual-${GITHUB_SHA}}"
-          ARCHIVE_DIR="squid-proxy-log-ui-${VERSION}"
-          ARCHIVE_NAME="${ARCHIVE_DIR}.tar.gz"
+          ARCHIVE_NAME="squid-proxy-log-ui-${VERSION}.zip"
 
-          rm -rf "$ARCHIVE_DIR"
-          mkdir -p "$ARCHIVE_DIR"
-
-          # Keep only runtime files plus installed dependencies.
-          cp -r src public install docs scripts package.json package-lock.json README.md LICENSE startup.sh "$ARCHIVE_DIR"/
-          cp -r node_modules "$ARCHIVE_DIR"/
-
-          tar -czf "$ARCHIVE_NAME" "$ARCHIVE_DIR"
+          # git archive includes tracked repository files and excludes .git metadata.
+          git archive --format=zip --output "$ARCHIVE_NAME" HEAD
           sha256sum "$ARCHIVE_NAME" > "${ARCHIVE_NAME}.sha256"
 
-      - name: Upload build artifacts
-        if: github.event_name == 'workflow_dispatch' && inputs.dry_run
-        uses: actions/upload-artifact@v4
-        with:
-          name: squid-proxy-log-ui-${{ github.ref_name }}
-          path: |
-            squid-proxy-log-ui-${{ github.ref_name }}.tar.gz
-            squid-proxy-log-ui-${{ github.ref_name }}.tar.gz.sha256
-
       - name: Create GitHub release
-        if: startsWith(github.ref, 'refs/tags/') && (github.event_name == 'push' || inputs.dry_run == false)
+        if: github.event_name == 'push' || inputs.dry_run == false
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
           files: |
-            squid-proxy-log-ui-${{ github.ref_name }}.tar.gz
-            squid-proxy-log-ui-${{ github.ref_name }}.tar.gz.sha256
+            squid-proxy-log-ui-${{ github.ref_name || format('manual-{0}', github.sha) }}.zip
+            squid-proxy-log-ui-${{ github.ref_name || format('manual-{0}', github.sha) }}.zip.sha256
