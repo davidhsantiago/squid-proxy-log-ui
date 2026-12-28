@@ -160,7 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 file: String(selectedFileId)
             });
 
-            const response = await fetch(`/api/log-file?${query.toString()}`);
+            const response = await fetch(`./api/log-file?${query.toString()}`);
             const file = (await response.json()).file;
 
             const link = document.createElement("a");
@@ -221,7 +221,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 query.set("file", selectedFileId);
             }
 
-            const response = await fetch(`/api/logs?${query.toString()}`);
+            const response = await fetch(`./api/logs?${query.toString()}`);
             if (!response.ok) {
                 throw new Error(`HTTP ${response.status}`);
             }
@@ -260,7 +260,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function loadLogFiles() {
         try {
-            const response = await fetch("/api/log-files");
+            const response = await fetch("./api/log-files");
             if (!response.ok) {
                 throw new Error(`HTTP ${response.status}`);
             }
@@ -362,6 +362,6 @@ document.addEventListener("DOMContentLoaded", () => {
     loadLogFiles()
         .then(() => {
             loadLogs();
-            connectLiveSocket();
+            if (!document.documentElement.hasAttribute("data-demo")) connectLiveSocket();
         });
 });

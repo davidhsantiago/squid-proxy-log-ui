@@ -32,5 +32,5 @@
         });
     }
 
-    connect();
+    if (!document.documentElement.hasAttribute("data-demo")) connect();
 })();

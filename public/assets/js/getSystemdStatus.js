@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function loadStatus() {
-        fetch("/health")
+        fetch("./health")
             .then(response => response.json())
             .then(data => {
                 renderStatus(data.systemdStatusCode);
@@ -33,5 +33,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     loadStatus();
-    setInterval(loadStatus, 5000);
+    if (document.documentElement.hasAttribute("data-demo")) {
+        statusTextElement.before("Demo · ");
+    } else {
+        setInterval(loadStatus, 5000);
+    }
 });

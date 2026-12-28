@@ -3,7 +3,7 @@
  */
 async function testSquidHttp() {
     try {
-        const response = await fetch("/api/squidhttptest");
+        const response = await fetch("./api/squidhttptest");
         const result = await response.json();
         return result;
     } catch (error) {
