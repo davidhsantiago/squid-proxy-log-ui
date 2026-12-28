@@ -3,6 +3,8 @@ A simple Node.js-based log viewer for Squid Proxy.
 
 This project is intended for testing and verifying whether requests are flowing through the proxy.
 
+A mock versionn can be found here https://davidhsantiago.github.io/squid-proxy-log-ui/
+
 ## Installation
 
 - Docker installation guide: [docs/DOCKER.md](docs/DOCKER.md)
