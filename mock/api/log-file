@@ -1,0 +1,10 @@
+{
+  "file": {
+    "name": "access.log",
+    "data": [
+      "1767225600.120 42 192.0.2.10 TCP_TUNNEL/200 4096 CONNECT example.org:443 - HIER_DIRECT/203.0.113.1 -",
+      "1767225610.250 2 192.0.2.11 TCP_DENIED/403 512 GET http://blocked.example/ - HIER_NONE/- text/html",
+      "1767225620.380 15 192.0.2.12 TCP_MISS/200 2048 GET http://example.com/ - HIER_DIRECT/203.0.113.2 text/html"
+    ]
+  }
+}
