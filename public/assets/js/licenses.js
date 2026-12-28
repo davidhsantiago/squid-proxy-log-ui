@@ -1,5 +1,5 @@
 function loadModules() {
-    fetch("/assets/etc/modules.json")
+    fetch("./assets/etc/modules.json")
         .then(response => response.json())
         .then(data => {
             console.log(data);
